@@ -1,0 +1,28 @@
+﻿@page
+@model LockoutModel
+@{
+    ViewData["Title"] = "Locked Out";
+}
+
+<header style="text-align: center; margin-top: 20px;">
+    <h1 class="text-danger">@ViewData["Title"]</h1>
+    <p class="text-danger">This account has been locked out. Please try again later or reset your password.</p>
+</header>
+
+<section class="mt-4" style="text-align: center;">
+    <p>If you forgot your password, you can 
+        <a asp-page="/Account/ForgotPassword" class="text-primary" style="text-decoration: underline;">reset it here</a>.
+    </p>
+    <p>For security reasons, please wait a few minutes before attempting to log in again.</p>
+    <p>If you believe this is an error, contact the administrator:</p>
+    <p>
+        <strong>Call Admin:</strong> 
+        <a href="tel:+9186269-43645" class="btn btn-outline-danger" style="margin-top: 10px;">
+            +91 862694-3645
+        </a>
+    </p>
+</section>
+
+<footer class="mt-4" style="text-align: center;">
+    <a class="btn btn-primary"  asp-page="Index" style="margin-right: 10px;">Back to Home</a>
+</footer>

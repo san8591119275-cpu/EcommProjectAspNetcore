@@ -1,0 +1,46 @@
+﻿@model Ecomm_project2_1034.Models.OrderHeader
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">Order Details</h2>
+
+    <div class="card">
+        <div class="card-header">
+            <h4>Order ID: @Model.Id</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Date:</strong> @Model.OrderDate.ToString("dd MMM yyyy")</p>
+            <p><strong>Total Amount:</strong> @Model.OrderTotal.ToString("C")</p>
+            <p><strong>Customer Name:</strong> @Model.Name</p>
+            <p><strong>Shipping Date:</strong> @Model.ShippingDate</p>
+
+            <h5 class="mt-4">Products</h5>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var detail in Model.OrderDetails)
+                    {
+                        <tr>
+                            <td>@detail.Product.Title</td>
+                            <td>@detail.Count</td>
+                            <td>@(detail.Product.ListPrice.ToString("C"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="mt-4">
+                <a asp-area="Admin" asp-controller="Order" asp-action="AllOrders" class="btn btn-secondary">Back to Orders</a>
+            </div>
+        </div>
+    </div>
+</div>

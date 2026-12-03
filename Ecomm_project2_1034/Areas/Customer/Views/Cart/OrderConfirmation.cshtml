@@ -1,0 +1,84 @@
+﻿@model int
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <style>
+        .container {
+            margin-top: 50px;
+        }
+
+        .text-primary {
+            font-size: 2.5rem;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        .col-12 img {
+            animation: pulse 1.5s infinite;
+        }
+
+    
+
+        .congrats-popup {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .congrats-popup.active {
+            display: block;
+            animation: fadeInUp 1s ease-in-out;
+        }
+
+     
+    </style>
+</head>
+<body>
+
+<div class="container row">
+    <div class="col-12 text-center">
+        <h1 class="text-primary text-center">Order Submitted Successfully</h1><br />
+        <img src="~/images/Success.png" width="50%" />
+    </div>
+    <div class="col-12 text-center" style="color:green">
+        <br />
+        Thank you for Your Order!<br />
+        We have received your Order and will Send you a Follow Up Email Shortly!!
+        <br />
+        <strong>Your Order Number is: @Model</strong>
+    </div>
+    <div class="col-12 text-center" style="margin-top: 20px;">
+        <a asp-area="Customer" asp-controller="Home" asp-action="Index" class="btn btn-outline-info btn-lg">Continue Shopping</a>
+    </div>
+</div>
+
+<!-- Congratulations Pop-Up -->
+<div class="congrats-popup" id="congratsPopup">
+    🎉 Congratulations! Your order has been placed successfully! 🎉
+</div>
+
+<script>
+    window.onload = function() {
+        setTimeout(function() {
+            document.getElementById('congratsPopup').classList.add('active');
+        }, 500); // Delay to show pop-up
+        setTimeout(function() {
+            document.getElementById('congratsPopup').classList.remove('active');
+        }, 5000); // Pop-up will disappear after 5 seconds
+    }
+</script>
+
+</body>
+</html>

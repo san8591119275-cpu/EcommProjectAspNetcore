@@ -1,0 +1,29 @@
+﻿<div class="row">
+    <div class="col-9">
+        <h2 class="text-primary">Company List</h2>
+    </div>
+    <div class="col-3">
+        <a asp-action="Upsert" class="btn brn-primary form-control">
+            <i class="fas fa-plus"> </i> &nbsp; Add New Company </a>
+    </div>
+</div>
+<table id="tblData" class="table table-bordered table-active table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>street</th>
+            <th>City</th>
+            <th>State</th>
+            <th>PhoneNumber</th>
+            <th>PostalCode</th>
+            <th>IsAuthorizedCompany</th>
+            <th>Action</th>
+            
+            
+        </tr>
+    </thead>
+</table>
+@section Scripts
+{
+    <script src="~/js/Comapny.js"></script>
+}

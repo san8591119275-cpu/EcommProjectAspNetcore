@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Ecomm_project2_1034.Models.OrderHeader>
+
+@{
+    ViewData["Title"] = "All Orders";
+}
+
+<center><h1 class="text-black border-bottom"><b>All Orders</b></h1></center>
+
+<table id="tbldata" class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>User Name</th>
+            <th>Order Date</th>
+            <th>Order Total</th>
+            <th>Details</th>
+            <th>Order Again</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.Id</td>
+                <td>@order.Name</td>
+                <td>@order.OrderDate.ToString("yyyy-MM-dd")</td>
+                <td>@order.OrderTotal.ToString("C")</td>
+                <td>
+                    <a asp-area="Admin" asp-controller="Order" asp-action="Details" asp-route-id="@order.Id" class="btn btn-primary">
+                        View Details
+                    </a>
+                </td>
+                <td>
+                    <a asp-area="Admin" asp-controller="Order" asp-action="RepeatOrder" asp-route-id="@order.Id" class="btn btn-success">
+                        Repeat Order
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

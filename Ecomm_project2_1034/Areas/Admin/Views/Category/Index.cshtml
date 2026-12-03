@@ -1,0 +1,27 @@
+﻿<div class="row">
+    <div class="col-9">
+        <h2 class="text-primary"> Category List</h2>
+    </div>
+        <div class="col-3">
+            <a class=" btn btn-primary form-control" asp-action="Upsert">
+                <i class="fas fa-plus"></i>
+            </a>
+        </div>
+    
+</div>
+<div class="container rounded border p-2 m-2">
+    <table id="tblData" class="table table-active table-bordered table-content">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+    </table>
+</div>
+@section Scripts
+{
+    <script src="~/js/Category.js"></script>
+}
+
+

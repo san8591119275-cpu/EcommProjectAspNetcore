@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Ecomm_project2_1034.Models.OrderHeader>
+
+@{
+    ViewData["Title"] = "Order By Date";
+}
+
+<center><h1 class="text-black border-bottom"><b>Order By Date</b></h1></center>
+<br />
+<div>
+    <label for="startDate">From:</label>&nbsp;
+    <input type="date" id="startDate" name="startDate">&nbsp;
+    <label for="endDate">To:</label>&nbsp;
+    <input type="date" id="endDate" name="endDate">&nbsp;
+    <button id="filterButton" class="btn btn-primary">Search...</button>&nbsp;
+</div>
+<br />
+<center>
+    <div class="col-10">
+        <table id="tbldata" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date&Time</th>
+                    <th>Order Total</th>
+                </tr>
+            </thead>
+           
+
+        @section Scripts {
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"/>
+            <script>
+                $(document).ready(function () {
+                    var datatable = $('#tbldata').DataTable({
+                        "ajax": {
+                                "url": "/Admin/GetAllByDate/GetAll",
+                            "data": function (d) {
+                                d.startDate = $('#startDate').val();
+                                d.endDate = $('#endDate').val();
+                            }
+                        },
+                        "columns": [
+                            { "data": "id" },
+                            { "data": "orderDate", "render": function (data) { return moment(data).format('YYYY-MM-DD HH:mm:ss'); } },
+                            { "data": "orderTotal" }
+                        ]
+                    });
+
+                    $('#filterButton').click(function () {
+                        datatable.ajax.reload();
+                    });
+                });
+            </script>
+            <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+            <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+            <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+        }
+    </div>
+</center>

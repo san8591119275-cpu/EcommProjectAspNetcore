@@ -1,0 +1,129 @@
+﻿@model Ecomm_project2_1034.Models.ViewModels.ShoppingCartVM
+
+<form method="get" action="@Url.Action("Summary", "Cart")">
+    <br />
+    <div class="backgroundWhiteBorder">
+        <div class="container">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-light ml-0 row container">
+                    <div class="col-6">
+                        <i class="fa fa-shopping-cart"></i> &nbsp;
+                        Shopping Cart
+                    </div>
+                    <div class="col-6 text-right">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-info btn-sm btn-hover">Continue Shopping</a>
+                    </div>
+                </div>
+                @foreach (var list in Model.ListCart)
+                {
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="d-none d-lg-block col-lg-1 text-center py-2">
+                                <!-- Checkbox to select cart item -->
+                                @* <input type="checkbox" name="SelectedItems" value="@list.Id" class="cart-checkbox" /> *@
+                            </div>
+                            <div class="d-none d-lg-block col-lg-2 text-center py-2">
+                                <img src="@list.Product.ImageUrl" class="rounded" width="100%" />
+                            </div>
+                            <div class="col-12 col-lg-4 text-lg-left">
+                                <h5><strong>@list.Product.Title</strong></h5>
+                                <p><small>@list.Product.Description</small></p>
+                            </div>
+                            <div class="col-12 col-lg-6 text-lg-right row">
+                                <div class="col-4 text-md-right" style="padding-top:5px;">
+                                    <h6><strong>@list.Price <span class="text-muted">x</span> @list.Count = @(list.Price * list.Count)</strong></h6>
+                                </div>
+                                <div class="col-8 col-lg-6 d-flex justify-content-end align-items-center">
+                                    <a asp-action="Plus" asp-route-id="@list.Id" class="btn btn-primary btn-sm btn-hover mx-1">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                    <a asp-action="Minus" asp-route-id="@list.Id" class="btn btn-danger btn-sm btn-hover mx-1">
+                                        <i class="fas fa-minus"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@list.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm btn-hover mx-1">
+                                            <i class="fa fa-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                    </div>
+                }
+                <div class="card-footer">
+                    <div class="row justify-content-end">
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex justify-content-between bg-light">
+                                    <span class="text-info">Total (USD)</span>
+                                    <strong class="text-info">$ <span id="txtOrderTotal">@Model.OrderHeader.OrderTotal</span></strong>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="row justify-content-end mt-3">
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <!-- Submit button for selected items summary -->
+                            <button type="submit" class="btn btn-success form-control btn-hover">Summary</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+@section Scripts
+{
+<script>
+    document.querySelectorAll('.cart-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', updateTotal);
+    });
+
+    function updateTotal() {
+        let total = 0;
+        document.querySelectorAll('.cart-checkbox:checked').forEach(checkbox => {
+            const item = checkbox.closest('.row').querySelector('h6 strong').textContent.split('x');
+            const price = parseFloat(item[0].trim());
+            const count = parseInt(item[1].split('=')[1].trim());
+            total += count;
+        });
+        document.getElementById('txtOrderTotal').textContent = total.toFixed(2);
+    }
+</script>
+}
+<style>
+    .backgroundWhiteBorder {
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .card {
+        margin-bottom: 20px;
+    }
+
+    .btn-hover {
+        transition: background-color 0.3s, transform 0.3s;
+    }
+
+        .btn-hover:hover {
+            background-color: #17a2b8;
+            transform: translateY(-3px);
+        }
+
+    .btn-outline-danger.btn-hover:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-outline-info.btn-hover:hover {
+        background-color: #17a2b8;
+        color: white;
+    }
+
+    .btn-success.btn-hover:hover {
+        background-color: #28a745;
+        transform: translateY(-3px);
+    }
+</style>

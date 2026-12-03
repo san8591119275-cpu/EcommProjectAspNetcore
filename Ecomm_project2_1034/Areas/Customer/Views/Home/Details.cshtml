@@ -1,0 +1,77 @@
+﻿@model Ecomm_project2_1034.Models.ShoppingCart
+
+<form method="post">
+    <div class="container mt-5 p-4 rounded shadow-sm bg-white">
+        <input type="hidden" asp-for="ProductId"/>
+        <div class="card">
+            <div class="card-header bg-primary text-white row align-items-center">
+                <div class="col-12 col-md-6">
+                    <h1 class="text-white">@Model.Product.Title</h1>
+                    <p class="text-warning">@Model.Product.Author</p>
+                </div>
+                <div class="col-12 col-md-6 text-md-right">
+                     <span class="badge badge-warning btn btn-info">@Model.Product.CoverType.Name</span>
+                    <span class="badge badge-warning">@Model.Product.Category.Name</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="container p-3">
+                    <div class="row">
+                        <div class="col-12 col-lg-8">
+                            <div class="mb-2">
+                                <h5 class="text-muted">ISBN: @Model.Product.ISBN</h5>
+                            </div>
+                            <div class="mb-2">
+                                <h5 class="text-muted">List Price: <strike>$@Model.Product.ListPrice.ToString("0.00")</strike></h5>
+                            </div>
+                            <div class="mb-3">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="thead-dark text-center">
+                                            <tr>
+                                                <th>Quantity</th>
+                                                <th>1-49</th>
+                                                <th>50-99</th>
+                                                <th>100+</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-center font-weight-bold text-maroon">
+                                            <tr>
+                                                <td>@Model.Product.ListPrice.ToString("0.00")</td>
+                                                <td>@Model.Product.Price.ToString("0.00")</td>
+                                                <td>@Model.Product.Price50.ToString("0.00")</td>
+                                                <td>@Model.Product.Price100.ToString("0.00")</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <p class="text-secondary">@Html.Raw(Model.Product.Description)</p>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label text-primary h4" for="count">Count</label>
+                                <div class="col-sm-10">
+                                    <input type="number" class="form-control" asp-for="@Model.Count" id="count" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-4 text-center">
+                            <img src="@Model.Product.ImageUrl" alt="Product Image" class="img-fluid rounded mb-3" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="row">
+                    <div class="col-12 col-md-6 mb-2 mb-md-0">
+                        <a asp-action="Index" class="btn btn-success btn-lg btn-block form-control">Back to List</a>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <button type="submit" class="btn btn-primary btn-lg btn-block form-control">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

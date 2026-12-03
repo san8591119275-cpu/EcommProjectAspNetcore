@@ -1,0 +1,123 @@
+﻿@model Ecomm_project2_1034.Models.ViewModels.ShoppingCartVM
+@using Microsoft.Extensions.Options
+@inject IOptions<Ecomm_project2_1034.Utility.StripeSettings> stripe;
+<form method="post" asp-action="Summary">
+    <br />
+    <div class="backgroundWhiteBorder">
+        <div class="container">
+            <div class="card">
+                <div class="card-header bg-dark text-light ml-0 row container">
+                    <div class="col-6">
+                        <i class="fa fa-shopping-cart"></i> &nbsp;
+                        Order Summary
+                    </div>
+                    <div class="col-6 text-right">
+                        <a asp-action="Index" class="btn btn-outline-info btn-sm">Back to Cart</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="container rounded p-2">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 pb-4">
+                                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="text-info">PickUp Details:</span>
+                                </h4>
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" asp-for="OrderHeader.Name" class="form-control" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="text" class="form-control" asp-for="OrderHeader.PhoneNumber" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Street Address</label>
+                                    <input type="text" class="form-control" asp-for="OrderHeader.StreetAddress" />
+                                </div>
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" class="form-control" asp-for="OrderHeader.City" />
+                                </div>
+                                <div class="form-group">
+                                    <label>State</label>
+                                    <input type="text" class="form-control" asp-for="OrderHeader.State" />
+                                </div>
+                                <div class="form-group">
+                                    <label>Postal Code</label>
+                                    <input type="text" class="form-control" asp-for="OrderHeader.PostalCode" />
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-5 offset-lg-1">
+                                <h4 class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="text-info">Order Summary:</span>
+                                </h4>
+                                <ul class="list-group mb-3">
+                                    @foreach (var list in Model.ListCart)
+                                    {
+                                        @* <input type="hidden" name="selectedItems" id="selectedItems" /> *@
+
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="my-0">@list.Product.Title</h6>
+                                                <small class="text-muted">@list.Count</small>
+                                            </div>
+                                            <span class="text-muted">$@(list.Price * list.Count)</span>
+                                        </li>
+                                    }
+                                    <li class="list-group-item d-flex justify-content-between bg-light">
+                                        <small class="text-info">Total (USD) </small>
+                                        <strong class="text-info">$ @Model.OrderHeader.OrderTotal</strong>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col-12 col-md-8 pt-2">
+                            <p style="color:maroon; font-size:14px;">Estimate Arrival Date: @DateTime.Now.AddDays(7).ToShortDateString() - @DateTime.Now.AddDays(14).ToShortDateString()</p>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            @{
+                                var orderTotalAmount = Model.OrderHeader.OrderTotal * 100;
+                            }
+                            <script src="https://checkout.stripe.com/checkout.js"
+                                    class="stripe-button"
+                                    data-key="@stripe.Value.PublishableKey"
+                                    data-amount="@orderTotalAmount"
+                                    data-name="Book Shopping Project"
+                                    data-description="Get Book For Test"
+                                    data-locale="auto"
+                                    data-label="Place Order"
+                                    data-allow-remeber-me="false"
+                                    data-image="https://stripe.com/img/documentation/checkout/marketplace.png">
+
+                            </script>
+                            <script>
+                                var el = document.getElementsByClassName('stripe-button-el');
+                                el[0].style.display = "none";
+
+                            </script>
+                            <button type="submit" value="Place Order" class="btn btn-success form-control">Place Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>  
+
+@section Scripts
+{
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelector('form').addEventListener('submit', function (e) {
+            var selectedItems = Array.from(document.querySelectorAll('.cart-checkbox:checked')).map(cb => cb.value);
+            document.getElementById('selectedItems').value = JSON.stringify(selectedItems);
+            // Debug: Alert to check if values are being captured
+            alert(JSON.stringify(selectedItems));
+        });
+    });
+</script>
+}
+

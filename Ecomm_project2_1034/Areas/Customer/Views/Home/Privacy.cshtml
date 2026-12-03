@@ -1,0 +1,114 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 800px;
+        }
+
+        .header, .content {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .header {
+            text-align: center;
+        }
+
+            .header h1 {
+                color: #343a40;
+            }
+
+        .random-content {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+            .random-content h2 {
+                color: #495057;
+            }
+
+        .bookstore-info {
+            font-size: 1.1rem;
+            color: #495057;
+        }
+
+            .bookstore-info p {
+                margin-bottom: 0.5rem;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>@ViewData["Title"]</h1>
+        </div>
+
+        <div class="content">
+            <p>Welcome to [Your Bookstore Name], your go-to destination for a wide range of books. We value your privacy and are committed to protecting your personal information. Below, you will find our privacy policy which outlines how we collect, use, and safeguard your data.</p>
+
+            <div class="bookstore-info">
+                <h2>About Us</h2>
+                <p>At [Your Bookstore Name], we are passionate about books and dedicated to providing a great reading experience. From bestsellers to hidden gems, we offer a diverse selection of books across various genres. Our mission is to foster a love for reading and deliver top-notch customer service.</p>
+                <p>We believe in transparency and strive to ensure that our privacy practices meet the highest standards. If you have any questions about our privacy policy, please feel free to contact us.</p>
+            </div>
+
+            <div class="random-content">
+                <h2>Fun Fact:</h2>
+                <p id="funFact">Loading...</p>
+            </div>
+
+            <div class="random-content">
+                <h2>Privacy Tip:</h2>
+                <p id="privacyTip">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+ 
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // Example arrays for random content
+        const funFacts = [
+            "Did you know? Most data breaches are caused by human error.",
+            "Fun Fact: Data protection laws vary by country.",
+            "Interesting: GDPR applies to companies based in the EU or targeting EU residents."
+        ];
+
+        const privacyTips = [
+            "Tip: Use strong, unique passwords for each of your accounts.",
+            "Tip: Regularly update your software to protect against vulnerabilities.",
+            "Tip: Be cautious of phishing attempts and always verify the sender."
+        ];
+
+        // Function to get a random item from an array
+        function getRandomItem(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        // Populate the content on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('funFact').innerText = getRandomItem(funFacts);
+            document.getElementById('privacyTip').innerText = getRandomItem(privacyTips);
+        });
+    </script>
+</body>
+</html>

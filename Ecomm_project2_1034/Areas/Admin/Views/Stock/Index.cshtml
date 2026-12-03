@@ -1,0 +1,59 @@
+﻿@model IEnumerable<Ecomm_project2_1034.Models.ViewModels.OutOfStockProductViewModel>
+
+@{
+    ViewData["Title"] = "Product Stock Checker";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Out of Stock Products</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product Name</th>
+                    <th>Product ID</th>
+                    <th>Stock Status</th>
+                    <th>Discontinue</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.OrderId</td>
+                            <td>@item.ProductName</td>
+                            <td>@item.ProductId</td>
+                            <td>
+                                @if (item.IsDiscontinued)
+                                {
+                                    <span class="badge badge-danger">Out of Stock</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-success">In Stock</span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-action="Discontinue" method="post">
+                                    <input type="hidden" name="id" value="@item.ProductId" />
+                                    <button type="submit" class="btn btn-warning">Discontinue</button>
+                                </form>
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No out-of-stock products found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

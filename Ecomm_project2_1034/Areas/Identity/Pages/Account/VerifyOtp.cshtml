@@ -1,0 +1,23 @@
+﻿@page
+@model Ecomm_project2_1034.Areas.Identity.Pages.Account.VerifyOtpModel
+@{
+    ViewData["Title"] = "Verify OTP";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <h4>Enter the OTP sent to your phone</h4>
+            <hr />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Input"></label>
+                <input asp-for="Input.Otp" class="form-control" /> 
+                <span asp-validation-for="Input.Otp" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Verify OTP</button>
+        </form>
+    </div>
+</div>

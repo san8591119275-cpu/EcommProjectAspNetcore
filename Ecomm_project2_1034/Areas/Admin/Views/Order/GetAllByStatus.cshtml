@@ -1,0 +1,86 @@
+﻿@model IEnumerable<Ecomm_project2_1034.Models.OrderHeader>
+
+@{
+    ViewData["Title"] = "Order By Status";
+}
+
+<center><h1 class="text-black border-bottom"><b>Order By Status</b></h1></center>
+
+<div>
+    <label for="status">Order Status :</label>&nbsp;
+    <select id="status" name="status" class="form-control">
+        <option value="">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Processing">Processing</option>
+        <option value="Shipped">Shipped</option>
+        <option value="Cancelled">Cancelled</option>
+        <option value="Refunded">Refunded</option>
+    </select>
+    <button id="filterButton" class="btn btn-primary">Search...</button>
+</div>
+<center>
+    <div class="col-10">
+        <div class="table-container">
+            <table id="tbldata" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Order Total</th>
+                        <th>Order Status</th>
+                        <th>Order Date & Time</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
+        @section Scripts {
+            <script>
+                $(document).ready(function () {
+                    var datatable = $('#tbldata').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                        "ajax": {
+                            "url": "/Admin/GetAllByStatus/GetAll",
+                            "data": function (d) {
+                                d.status = $('#status').val();
+                            }
+                        },
+                        "columns": [
+                            { "data": "id" },
+                            { "data": "orderTotal" },
+                            { "data": "status" },
+                            { "data": "orderDate", "render": function (data) { return moment(data).format('YYYY-MM-DD HH:mm:ss'); } }
+                        ]
+                    });
+
+                    $('#filterButton').click(function () {
+                        datatable.ajax.reload();
+                    });
+                });
+            </script>
+            <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+            <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+            <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+        }
+
+        <style>
+            .table-container {
+                display: flex;
+                justify-content: center;
+                margin-top: 20px;
+            }
+
+            table {
+                width: 80%; /* Adjust this value as needed */
+            }
+
+            .form-control {
+                display: inline-block;
+                width: auto;
+                margin-right: 10px;
+            }
+        </style>
+    </div>
+</center>
